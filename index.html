@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yash Duvey — Interactive Portfolio &amp; CV</title>
+    <link rel="preload" as="image" href="frames/frame_0001.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Fixed scroll-driven canvas animation in the background -->
+    <div class="canvas-backdrop" aria-hidden="true">
+      <canvas class="sequence-canvas" id="sequence-canvas"></canvas>
+      <div class="backdrop-vignette"></div>
+    </div>
+
+    <!-- Top Navigation Header -->
+    <header class="site-header" id="site-header">
+      <div class="nav-inner">
+        <a href="#home" class="brand-logo" aria-label="Yash Duvey Home">
+          <span class="brand-mark" aria-hidden="true">YD</span>
+          <span class="brand-text">YASH <strong>DUVEY</strong></span>
+        </a>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="#home" class="nav-link is-active" data-section="home">Home</a></li>
+            <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+            <li><a href="#resume" class="nav-link" data-section="resume">Resume</a></li>
+            <li><a href="#portfolio" class="nav-link" data-section="portfolio">Portfolio</a></li>
+            <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a href="tel:+919876543210" class="nav-contact" aria-label="Call phone number">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>+91 98765 43210</span>
+          </a>
+
+          <a href="#contact" class="header-cta">Let’s Talk</a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- SECTION 1: HERO -->
+      <section class="section hero-section" id="home" aria-label="Introduction">
+        <div class="container hero-container">
+          <div class="hero-copy reveal is-visible">
+            <h1 class="hero-title">
+              <span class="hero-first">YASH</span>
+              <span class="hero-last">DUVEY</span>
+            </h1>
+            <p class="hero-subtitle">Graphic &amp; Interactive Designer</p>
+
+            <div class="hero-actions">
+              <a href="#resume" class="pill-btn">Resume</a>
+              <a href="#portfolio" class="pill-btn">Portfolio</a>
+            </div>
+          </div>
+
+          <div class="hero-bottom">
+            <ul class="social-list" aria-label="Social links">
+              <li>
+                <a href="#portfolio" class="social-link" aria-label="Behance" title="Behance">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M7.5 11.2c1.1-.4 1.7-1.2 1.7-2.4 0-2-1.5-2.8-3.7-2.8H1v12h4.7c2.4 0 4.1-1 4.1-3.3 0-1.6-.8-2.9-2.3-3.5zM3.4 8h2c1 0 1.6.4 1.6 1.2s-.6 1.3-1.6 1.3h-2V8zm2.2 8H3.4v-3.5h2.2c1.2 0 1.9.6 1.9 1.7 0 1.2-.7 1.8-1.9 1.8zm12.9-8.8h-4.6v1.4h4.6V7.2zm-.2 2.4c-2.6 0-4.4 1.9-4.4 4.5 0 2.7 1.7 4.4 4.4 4.4 2 0 3.4-.9 4-2.5h-2.1c-.3.6-.9.9-1.8.9-1.2 0-2-.7-2.2-2h6.3c.1-.3.1-.7.1-1.1 0-2.5-1.6-4.2-4.3-4.2zm-2.1 3.6c.2-1.1 1-1.8 2.1-1.8 1.1 0 1.8.7 2 1.8h-4.1z"/>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="#portfolio" class="social-link" aria-label="Facebook" title="Facebook">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="#portfolio" class="social-link" aria-label="LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="#portfolio" class="social-link" aria-label="Instagram" title="Instagram">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="#portfolio" class="social-link" aria-label="GitHub" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+                  </svg>
+                </a>
+              </li>
+            </ul>
+
+            <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+              <span>Scroll</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: ABOUT -->
+      <section class="section about-section" id="about" aria-labelledby="about-heading">
+        <div class="container about-grid">
+          <div class="about-copy reveal">
+            <div class="section-heading-group">
+              <h2 class="section-title" id="about-heading">ABOUT</h2>
+              <a href="mailto:hello@yashduvey.com" class="about-email">hello@yashduvey.com</a>
+            </div>
+
+            <p class="about-bio">
+              Creative Designer &amp; Visual Storyteller with a focus on brand systems,
+              editorial layouts, and interactive digital experiences. I blend clean
+              typography, motion choreography, and purposeful design systems to turn
+              complex ideas into memorable, high-impact interfaces and visual identities.
+            </p>
+
+            <div class="about-location">
+              <span class="location-line"></span>
+              <div>
+                <p class="location-city">New Delhi, India</p>
+                <p class="location-detail">Available for freelance &amp; studio collaborations</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column stays open so the scroll-scrubbed portrait shines cleanly -->
+          <div class="about-spacer" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: RESUME -->
+      <section class="section resume-section" id="resume" aria-labelledby="resume-heading">
+        <div class="container">
+          <h2 class="sr-only" id="resume-heading">Resume</h2>
+
+          <div class="resume-grid">
+            <!-- COLUMN 1: SOFTWARE SKILLS + LANGUAGES -->
+            <div class="resume-col reveal">
+              <div class="resume-block">
+                <h3 class="block-title">SOFTWARE SKILLS</h3>
+
+                <ul class="skill-sliders">
+                  <li class="skill-item" data-level="92">
+                    <span class="skill-badge">Ps</span>
+                    <div class="skill-meta">
+                      <span class="skill-name">Photoshop</span>
+                      <div class="slider-track">
+                        <div class="slider-fill"></div>
+                        <div class="slider-knob"></div>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="skill-item" data-level="88">
+                    <span class="skill-badge">Ai</span>
+                    <div class="skill-meta">
+                      <span class="skill-name">Illustrator</span>
+                      <div class="slider-track">
+                        <div class="slider-fill"></div>
+                        <div class="slider-knob"></div>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="skill-item" data-level="80">
+                    <span class="skill-badge">Fg</span>
+                    <div class="skill-meta">
+                      <span class="skill-name">Figma</span>
+                      <div class="slider-track">
+                        <div class="slider-fill"></div>
+                        <div class="slider-knob"></div>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="skill-item" data-level="84">
+                    <span class="skill-badge">Pr</span>
+                    <div class="skill-meta">
+                      <span class="skill-name">Premiere</span>
+                      <div class="slider-track">
+                        <div class="slider-fill"></div>
+                        <div class="slider-knob"></div>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="skill-item" data-level="78">
+                    <span class="skill-badge">Ae</span>
+                    <div class="skill-meta">
+                      <span class="skill-name">After Effects</span>
+                      <div class="slider-track">
+                        <div class="slider-fill"></div>
+                        <div class="slider-knob"></div>
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="resume-block">
+                <h3 class="block-title">LANGUAGES</h3>
+
+                <ul class="language-sliders">
+                  <li class="skill-item skill-item--compact" data-level="96">
+                    <div class="skill-meta">
+                      <span class="skill-name">English</span>
+                      <div class="slider-track">
+                        <div class="slider-fill"></div>
+                        <div class="slider-knob"></div>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="skill-item skill-item--compact" data-level="98">
+                    <div class="skill-meta">
+                      <span class="skill-name">Hindi</span>
+                      <div class="slider-track">
+                        <div class="slider-fill"></div>
+                        <div class="slider-knob"></div>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="skill-item skill-item--compact" data-level="55">
+                    <div class="skill-meta">
+                      <span class="skill-name">Spanish</span>
+                      <div class="slider-track">
+                        <div class="slider-fill"></div>
+                        <div class="slider-knob"></div>
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- COLUMN 2: EXPERIENCE -->
+            <div class="resume-col reveal">
+              <div class="resume-block">
+                <h3 class="block-title">EXPERIENCE</h3>
+
+                <ol class="timeline">
+                  <li class="timeline-item">
+                    <span class="timeline-node" aria-hidden="true">24</span>
+                    <div class="timeline-content">
+                      <h4 class="timeline-company">STUDIO VERTEX CREATIVE</h4>
+                      <p class="timeline-role">Lead Interactive Designer · 2024 – Present</p>
+                      <p class="timeline-desc">
+                        Directing motion-first web portfolios, visual identity systems, and
+                        campaign art direction for digital product launches.
+                      </p>
+                    </div>
+                  </li>
+                  <li class="timeline-item">
+                    <span class="timeline-node" aria-hidden="true">22</span>
+                    <div class="timeline-content">
+                      <h4 class="timeline-company">KINETIC MEDIA HOUSE</h4>
+                      <p class="timeline-role">Senior Graphic Designer · 2022 – 2024</p>
+                      <p class="timeline-desc">
+                        Crafted brand guidelines, packaging architecture, and cross-platform
+                        editorial campaigns.
+                      </p>
+                    </div>
+                  </li>
+                  <li class="timeline-item">
+                    <span class="timeline-node" aria-hidden="true">20</span>
+                    <div class="timeline-content">
+                      <h4 class="timeline-company">MONOLITH BRAND LAB</h4>
+                      <p class="timeline-role">Visual &amp; UI Designer · 2020 – 2022</p>
+                      <p class="timeline-desc">
+                        Designed interactive prototypes, typography systems, and responsive
+                        landing pages for consumer tech startups.
+                      </p>
+                    </div>
+                  </li>
+                  <li class="timeline-item">
+                    <span class="timeline-node" aria-hidden="true">19</span>
+                    <div class="timeline-content">
+                      <h4 class="timeline-company">NORTHSTAR ADVERTISING</h4>
+                      <p class="timeline-role">Junior Designer · 2019 – 2020</p>
+                      <p class="timeline-desc">
+                        Produced print collateral, social visuals, and art-directed photo
+                        retouching workflows.
+                      </p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- COLUMN 3: WHAT CAN I DO + DESIGN SKILLS + HOBBIES -->
+            <div class="resume-col reveal">
+              <div class="resume-block">
+                <h3 class="block-title">WHAT CAN I DO ?</h3>
+                <ul class="capability-list">
+                  <li>Logo · Stationery · Branding</li>
+                  <li>Web UI · Motion Scroll · Prototyping</li>
+                  <li>Editorial · Packaging · Art Direction</li>
+                  <li>Strategy · Campaign Visuals</li>
+                </ul>
+              </div>
+
+              <div class="resume-block">
+                <h3 class="block-title">DESIGN SKILLS</h3>
+                <ul class="capability-list">
+                  <li>Creativity · Planning &amp; Strategy</li>
+                  <li>Signs &amp; Typography · Grid Layout</li>
+                  <li>Color Sense · Visual Storytelling</li>
+                </ul>
+              </div>
+
+              <div class="resume-block">
+                <h3 class="block-title">HOBBIES &amp; INTERESTS</h3>
+                <ul class="hobby-grid">
+                  <li class="hobby-item">
+                    <span class="hobby-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                        <circle cx="12" cy="13" r="4" />
+                      </svg>
+                    </span>
+                    <span>Photography</span>
+                  </li>
+                  <li class="hobby-item">
+                    <span class="hobby-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                      </svg>
+                    </span>
+                    <span>Reading</span>
+                  </li>
+                  <li class="hobby-item">
+                    <span class="hobby-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18V5l12-2v13" />
+                        <circle cx="6" cy="18" r="3" />
+                        <circle cx="18" cy="16" r="3" />
+                      </svg>
+                    </span>
+                    <span>Music</span>
+                  </li>
+                  <li class="hobby-item">
+                    <span class="hobby-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <polygon points="10 8 16 12 10 16 10 8" />
+                      </svg>
+                    </span>
+                    <span>Cinema</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: PORTFOLIO -->
+      <section class="section portfolio-section" id="portfolio" aria-labelledby="portfolio-heading">
+        <div class="container">
+          <div class="portfolio-header reveal">
+            <div>
+              <h2 class="section-title" id="portfolio-heading">PORTFOLIO</h2>
+              <p class="portfolio-subtitle">Selected branding, interactive &amp; editorial works</p>
+            </div>
+
+            <div class="portfolio-filters" role="group" aria-label="Filter projects">
+              <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+              <button type="button" class="filter-btn" data-filter="branding">Branding</button>
+              <button type="button" class="filter-btn" data-filter="interactive">Interactive</button>
+              <button type="button" class="filter-btn" data-filter="editorial">Editorial</button>
+            </div>
+          </div>
+
+          <div class="portfolio-grid reveal" id="portfolio-grid">
+            <article class="project-card" data-category="interactive">
+              <div class="project-thumb project-thumb--crimson">
+                <span class="project-tag">Interactive · Motion</span>
+                <div class="project-visual-mark">01</div>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Crimson Frame Sequence</h3>
+                <p class="project-desc">
+                  24fps scroll-choreographed canvas storytelling with progressive keyframe preloading.
+                </p>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="branding">
+              <div class="project-thumb project-thumb--slate">
+                <span class="project-tag">Branding · Identity</span>
+                <div class="project-visual-mark">02</div>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Monolith Audio Identity</h3>
+                <p class="project-desc">
+                  Minimalist wordmark, packaging system, and hardware launch visual language.
+                </p>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="editorial">
+              <div class="project-thumb project-thumb--cobalt">
+                <span class="project-tag">Editorial · Print</span>
+                <div class="project-visual-mark">03</div>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Nocturne Type Monograph</h3>
+                <p class="project-desc">
+                  Swiss-grid publication exploring high-contrast display typography and dark print inks.
+                </p>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="interactive">
+              <div class="project-thumb project-thumb--obsidian">
+                <span class="project-tag">Interactive · Web UI</span>
+                <div class="project-visual-mark">04</div>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Vertex Studio Showcase</h3>
+                <p class="project-desc">
+                  Dark-mode agency showcase built around fluid micro-interactions and case-study grids.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: TESTIMONIALS -->
+      <section class="section testimonials-section" id="testimonials" aria-labelledby="testimonials-heading">
+        <div class="container">
+          <div class="testimonials-header reveal">
+            <div>
+              <h2 class="section-title" id="testimonials-heading">TESTIMONIALS</h2>
+              <p class="testimonials-subtitle">What clients &amp; creative leads say about working together</p>
+            </div>
+          </div>
+
+          <div class="testimonial-grid reveal">
+            <article class="testimonial-card">
+              <div class="testimonial-top">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <div class="rating-stars" aria-label="5 out of 5 stars">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+              </div>
+              <p class="testimonial-quote">
+                Yash brought rare clarity and motion craft to our product launch. Every scroll
+                transition and typographic detail felt intentional, fast, and unmistakably premium.
+              </p>
+              <div class="testimonial-author">
+                <span class="author-avatar" aria-hidden="true">AK</span>
+                <div>
+                  <h3 class="author-name">Aarav Kapoor</h3>
+                  <p class="author-role">Creative Director, Studio Vertex</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-top">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <div class="rating-stars" aria-label="5 out of 5 stars">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+              </div>
+              <p class="testimonial-quote">
+                From brand identity to interactive web prototypes, he translates rough concepts
+                into cohesive visual systems quickly and communicates smoothly at every milestone.
+              </p>
+              <div class="testimonial-author">
+                <span class="author-avatar" aria-hidden="true">MR</span>
+                <div>
+                  <h3 class="author-name">Meera Rao</h3>
+                  <p class="author-role">Head of Brand, Monolith Audio</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-top">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <div class="rating-stars" aria-label="5 out of 5 stars">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+              </div>
+              <p class="testimonial-quote">
+                His eye for grid structure, contrast, and micro-interactions elevated our
+                entire editorial showcase. Easily one of the sharpest designers we’ve partnered with.
+              </p>
+              <div class="testimonial-author">
+                <span class="author-avatar" aria-hidden="true">DS</span>
+                <div>
+                  <h3 class="author-name">Daniel Sterling</h3>
+                  <p class="author-role">Founder, Kinetic Media House</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Website Footer -->
+    <footer class="site-footer" id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#home" class="brand-logo">
+              <span class="brand-mark" aria-hidden="true">YD</span>
+              <span class="brand-text">YASH <strong>DUVEY</strong></span>
+            </a>
+            <p class="footer-tagline">
+              Graphic &amp; Interactive Designer crafting motion-first web experiences,
+              brand identities, and editorial design systems.
+            </p>
+            <div class="availability-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Available for new projects</span>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Navigation</h3>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#resume">Resume</a></li>
+              <li><a href="#portfolio">Portfolio</a></li>
+              <li><a href="#testimonials">Testimonials</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Capabilities</h3>
+            <ul class="footer-links footer-links--static">
+              <li>Brand Identity &amp; Strategy</li>
+              <li>Interactive Web UI</li>
+              <li>Motion &amp; Scroll Choreography</li>
+              <li>Editorial &amp; Print Systems</li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Get in Touch</h3>
+            <ul class="footer-links">
+              <li><a href="mailto:hello@yashduvey.com">hello@yashduvey.com</a></li>
+              <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+              <li class="footer-location">New Delhi, India</li>
+            </ul>
+
+            <ul class="social-list footer-socials" aria-label="Footer social links">
+              <li>
+                <a href="#portfolio" class="social-link" aria-label="Behance" title="Behance">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M7.5 11.2c1.1-.4 1.7-1.2 1.7-2.4 0-2-1.5-2.8-3.7-2.8H1v12h4.7c2.4 0 4.1-1 4.1-3.3 0-1.6-.8-2.9-2.3-3.5zM3.4 8h2c1 0 1.6.4 1.6 1.2s-.6 1.3-1.6 1.3h-2V8zm2.2 8H3.4v-3.5h2.2c1.2 0 1.9.6 1.9 1.7 0 1.2-.7 1.8-1.9 1.8zm12.9-8.8h-4.6v1.4h4.6V7.2zm-.2 2.4c-2.6 0-4.4 1.9-4.4 4.5 0 2.7 1.7 4.4 4.4 4.4 2 0 3.4-.9 4-2.5h-2.1c-.3.6-.9.9-1.8.9-1.2 0-2-.7-2.2-2h6.3c.1-.3.1-.7.1-1.1 0-2.5-1.6-4.2-4.3-4.2zm-2.1 3.6c.2-1.1 1-1.8 2.1-1.8 1.1 0 1.8.7 2 1.8h-4.1z"/>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="#portfolio" class="social-link" aria-label="LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="#portfolio" class="social-link" aria-label="Instagram" title="Instagram">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="#portfolio" class="social-link" aria-label="GitHub" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Yash Duvey. All rights reserved.</span>
+          <a href="#home" class="back-top-link">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="scroll-sequence.js" defer></script>
+    <script src="main.js" defer></script>
+  </body>
+</html>
